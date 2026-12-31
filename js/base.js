@@ -53,10 +53,17 @@ export function bindDates(a, b, cb) {
 }
 
 /* datos */
-const get = f => fetch(`${ROOT}data/${f}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
+// pantalla de carga: un pétalo por archivo; en las demás páginas, solo un hilo arriba si los datos tardan
+const raiz = document.documentElement, entra = raiz.classList.contains('cargando'), petalos = document.querySelectorAll('#carga path'), hilo = $('hilo'), pausa = ms => new Promise(r => setTimeout(r, ms));
+let listos = 0, cola = Promise.resolve();
+const avanza = () => { const n = ++listos; hilo.style.setProperty('--h', n / 4); if (entra) cola = cola.then(() => { petalos[n - 1]?.classList.add('ok'); return pausa(calm ? 0 : 170) }) };
+const tarda = entra ? 0 : setTimeout(() => hilo.classList.add('on'), 250);
+const termina = () => { clearTimeout(tarda); hilo.classList.add('fin'); if (entra) cola.then(() => pausa(calm ? 0 : 380)).then(() => { $('carga').classList.add('sale'); return pausa(calm ? 0 : 750) }).then(() => raiz.classList.remove('cargando')) };
+const get = f => fetch(`${ROOT}data/${f}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).then(d => (avanza(), d));
 let data, S, P, M;
 try { [data, S, P, M] = await Promise.all(['hoteles', 'calles', 'peru', 'fotos'].map(get)) }
-catch (e) { document.querySelectorAll('[data-wait]').forEach(n => n.textContent = 'No se pudieron cargar los hoteles. Revisa tu conexión y recarga la página.'); throw e }
+catch (e) { termina(); document.querySelectorAll('[data-wait]').forEach(n => n.textContent = 'No se pudieron cargar los hoteles. Revisa tu conexión y recarga la página.'); throw e }
+termina();
 export const streets = S, peru = P, media = M, regions = data.regions, kinds = data.kinds;
 export const WX = x => (x + 81.6) * 80, WY = y => (0.2 - y) * 80.96;
 export const H = data.rows.map((r, i) => ({ i, n: r[0], k: r[1], x: r[2], y: r[3], wx: WX(r[2]), wy: WY(r[3]), l: data.places[r[4]], r: data.regions[r[5]], a: r[6], w: r[7], t: r[8], s: r[9], am: r[10], src: r[11], rooms: r[12], ph: media.photos[i], id: norm(r[0]) + '@' + r[2].toFixed(3) + ',' + r[3].toFixed(3) }));

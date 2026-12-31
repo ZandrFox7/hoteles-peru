@@ -36,6 +36,9 @@ def foot(r):
  <div><h3>Secciones</h3><ul>{li("hoteles.html","Hoteles")}{li("destinos.html","Destinos")}{li("guardados.html","Guardados")}{li("datos.html","Datos y créditos")}</ul></div></div>
  <div class="word" id="word" aria-hidden="true"></div>
 </div></footer>'''
+# pantalla de carga: solo en la primera página de la visita; cada pétalo del logo es un archivo de datos que terminó de llegar
+CARGA='<div class="carga" id="carga" role="status"><svg viewBox="0 0 26 30" aria-hidden="true">'+"".join(f'<path d="{d}"/>' for d in ("M7 0h5v13H0V7a7 7 0 0 1 7-7Z","M14 2h12v6a6 6 0 0 1-6 6h-6Z","M14 16h12v14H20a6 6 0 0 1-6-6Z","M0 15h12v7a6 6 0 0 1-6 6H0Z"))+'</svg><b aria-hidden="true"><span>Hospeda</span></b><span class="vh">Cargando Hospeda</span></div><div class="hilo" id="hilo" aria-hidden="true"></div>'
+ENTRA="<script>(d=>{let v;try{v=sessionStorage.getItem('hospeda.visto');sessionStorage.setItem('hospeda.visto',1)}catch{v=1}if(!v){d.classList.add('cargando');setTimeout(()=>d.classList.remove('cargando'),9000)}})(document.documentElement)</script>"
 # versión en la dirección de estilos y scripts: al publicar, nadie se queda con archivos viejos en caché
 VER=hashlib.md5(b"".join(open(f,"rb").read() for f in ["style.css"]+sorted(glob.glob("js/*.js")))).hexdigest()[:8]
 def page(path,act,title,desc,main,mod="base",r="",body="",hero=False):
@@ -44,8 +47,9 @@ def page(path,act,title,desc,main,mod="base",r="",body="",hero=False):
 <html lang="es" id="top"><head><meta charset="utf-8"><title>{e(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717">
 <meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath fill='%23cbe86b' d='M7 0h5v13H0V7a7 7 0 0 1 7-7Zm7 2h12v6a6 6 0 0 1-6 6h-6ZM0 15h12v7a6 6 0 0 1-6 6H0Zm14 1h12v14H20a6 6 0 0 1-6-6Z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="{r}style.css?v={VER}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="{r}style.css?v={VER}">{ENTRA}<link rel="preload" href="{r}data/hoteles.json" as="fetch" crossorigin>
 <script src="{r}vendor/lenis.min.js" defer></script><script type="importmap">{json.dumps({"imports":{f"{r or './'}js/{m}.js":f"{r or './'}js/{m}.js?v={VER}" for m in ("base","mapa")}})}</script><script type="module" src="{r}js/{mod}.js?v={VER}"></script></head><body{body}>
+{CARGA}
 {SPR}
 <a class="skip" href="#main">Ir al contenido</a>
 {top}
