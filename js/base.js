@@ -69,9 +69,12 @@ export const dist = k => k < 1 ? `${Math.max(10, Math.round(k * 100) * 10)} m` :
 
 /* filas */
 export const urlOf = h => `${ROOT}hotel.html?id=${encodeURIComponent(h.id)}`;
-const stars = h => h.s ? `<span title="${h.s} estrellas"><span class="vh">${h.s} estrellas</span>${ico('star', 'star')}${h.s}</span>` : '';
-export function row(h) {
-  const am = [...h.am].map(a => `<span title="${AM[a][0]}">${ico(AM[a][1])}<span class="vh">${AM[a][0]}</span></span>`).join('');
-  return `<li class="row" data-i="${h.i}"><a class="go" href="${esc(urlOf(h))}">${h.ph ? `<img src="${ROOT}img/${h.ph}.jpg" alt="" loading="lazy">` : `<i>${ico(KI[h.k])}</i>`}<span><b>${esc(h.n)}</b><small>${data.kinds[h.k]} en ${esc(place(h))}${h.a ? '. ' + esc(h.a) : ''}</small>${h.s || am ? `<span class="meta">${stars(h)}<em>${am}</em></span>` : ''}</span></a><button class="fav" aria-pressed="${favs.has(h.id)}" aria-label="Guardar ${esc(h.n)}">${ico('heart')}</button></li>`;
+export const telf = t => t.replace(/^\+51(9\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3').replace(/^\+51(1)(\d{3})(\d{4})$/, '+51 $1 $2 $3').replace(/^\+51(\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3');
+// tarjeta de hotel: el número es el mismo que lleva en el mapa
+export function row(h, i, extra = '') {
+  const am = [...h.am].map(a => `<li>${ico(AM[a][1])}${AM[a][0]}</li>`);
+  return `<li class="ho" data-i="${h.i}"><span class="num" aria-hidden="true">${i + 1}</span><div class="hb"><a class="go" href="${esc(urlOf(h))}">${esc(h.n)}</a>
+<p class="hd"><span>${data.kinds[h.k]}</span>${h.s ? `<span class="est"><span class="vh">${h.s} estrellas</span>${ico('star', 'star').repeat(h.s)}</span>` : ''}<span>${esc(place(h))}</span></p>${h.a || extra ? `<p class="ha">${h.a && extra ? `${esc(h.a.replace(/[.,\s]+$/, ''))}, ${extra}` : esc(h.a) || extra[0].toUpperCase() + extra.slice(1)}</p>` : ''}
+${am.length ? `<ul class="hs">${am.slice(0, 4).join('')}${am.length > 4 ? `<li>y ${am.length - 4} más</li>` : ''}</ul>` : ''}<div class="hx">${h.w ? `<a href="${esc(h.w)}" target="_blank" rel="noopener noreferrer" aria-label="Web oficial de ${esc(h.n)}">${ico('globe')}Web oficial</a>` : ''}${h.t ? `<a href="tel:${esc(h.t)}" aria-label="Llamar a ${esc(h.n)}">${ico('phone')}${esc(telf(h.t))}</a>` : ''}${h.w || h.t ? '' : '<span>Sin contacto registrado</span>'}</div></div>${h.ph ? `<img src="${ROOT}img/${h.ph}.jpg" alt="" loading="lazy">` : ''}<button class="fav" aria-pressed="${favs.has(h.id)}" aria-label="Guardar ${esc(h.n)}">${ico('heart')}</button></li>`;
 }
 export const listFav = (el, cb) => el.addEventListener('click', e => { const f = e.target.closest('.fav'); if (!f) return; const h = H[f.closest('[data-i]').dataset.i]; f.setAttribute('aria-pressed', toggleFav(h.id)); cb?.(h) });

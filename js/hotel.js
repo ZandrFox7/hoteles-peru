@@ -1,4 +1,4 @@
-import { $, ROOT, H, DEST, inDest, streets, media, kinds, AM, favs, toggleFav, km, dist, place, esc, ico, urlOf, bindDates, store } from './base.js';
+import { $, ROOT, H, DEST, inDest, streets, media, kinds, AM, favs, toggleFav, km, dist, place, esc, ico, urlOf, bindDates, store, telf } from './base.js';
 import { crearMapa } from './mapa.js';
 const id = new URLSearchParams(location.search).get('id'), h = H.find(h => h.id === id);
 if (!h) { $('ficha').hidden = true; $('nohay').hidden = false }
@@ -11,7 +11,7 @@ else {
   if (document.referrer.startsWith(ROOT + 'hoteles.html')) { const a = $('miga').firstElementChild; a.href = document.referrer; a.textContent = 'Volver a los resultados'; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || history.length < 2) return; e.preventDefault(); history.back() } }
   $('nombre').textContent = h.n; $('nombre').className = h.n.length > 34 ? 'l' : h.n.length > 20 ? 'm' : '';
   $('donde').textContent = `${kinds[h.k]} en ${place(h)}`;
-  const tel = h.t.replace(/^\+51(9\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3').replace(/^\+51(1)(\d{3})(\d{4})$/, '+51 $1 $2 $3').replace(/^\+51(\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3');
+  const tel = telf(h.t);
   const facts = [h.s && ['star', `${h.s} estrellas`], h.rooms && ['bed-double', `${h.rooms} habitaciones`], ...[...h.am].map(a => [AM[a][1], AM[a][0]])].filter(Boolean);
   $('serv').innerHTML = facts.length ? facts.map(([i, t]) => `<li>${ico(i, i === 'star' ? 'star' : '')}${t}</li>`).join('') : '<li class="none">Las fuentes abiertas aún no registran servicios de este alojamiento. Pregunta directamente al hotel.</li>';
   if (h.ph) $('foto').innerHTML = `<img src="img/${h.ph}.jpg" alt="${esc(h.n)}"><figcaption>Foto: ${esc(cr.by)}, <a href="${esc(cr.u)}" target="_blank" rel="noopener noreferrer">${esc(cr.l)}</a></figcaption>`; else { $('foto').remove(); $('cab').classList.add('solo') }
