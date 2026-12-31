@@ -1,0 +1,246 @@
+{
+"photos": {
+"1203": "h-country-club",
+"4813": "h-monasterio",
+"79": "h-bolivar",
+"12": "h-sheraton",
+"14": "h-jw-marriott-cusco",
+"4": "h-jw-marriott",
+"17": "h-delfines",
+"25": "h-nazarenas",
+"14734": "h-espana",
+"8520": "h-europa",
+"1242": "h-maury",
+"349": "h-ucayali-river",
+"215": "h-turistas",
+"1915": "h-revash",
+"1207": "h-sanctuary",
+"232": "h-inkaterra-machu"
+},
+"credits": [
+{
+"f": "machupicchu",
+"t": "Machu Picchu, 2023 (012)",
+"by": "Draceane",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg"
+},
+{
+"f": "cusco",
+"t": "00 1563 Cosco - Compania de Jesus",
+"by": "W. Bulach",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:00_1563_Cosco_-_Compania_de_Jesus.jpg"
+},
+{
+"f": "arequipa",
+"t": "Catedral Arequipa, Peru",
+"by": "DocSlyper",
+"l": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Catedral_Arequipa,_Peru.jpg"
+},
+{
+"f": "miraflores",
+"t": "Lima Perú paisaje urbano del invierno - Lima Peru winter cityscape 09",
+"by": "Indisdepe",
+"l": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Lima_Per%C3%BA_paisaje_urbano_del_invierno_-_Lima_Peru_winter_cityscape_09.jpg"
+},
+{
+"f": "lima",
+"t": "Plaza Mayor de Lima-1",
+"by": "JulioKuLu",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Lima-1.jpg"
+},
+{
+"f": "paracas",
+"t": "Paracas National Reserve. Ica, Peru",
+"by": "masT3rOD",
+"l": "CC BY 2.0",
+"lu": "https://creativecommons.org/licenses/by/2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Paracas_National_Reserve._Ica,_Peru.jpg"
+},
+{
+"f": "mancora",
+"t": "Máncora Beach",
+"by": "Melissamarzo",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:M%C3%A1ncora_Beach.jpg"
+},
+{
+"f": "iquitos",
+"t": "Tamshiyacu Tahuayo Regional Conservation Area Iquitos Amazon Rainforest Peru",
+"by": "EdwinJs",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Tamshiyacu_Tahuayo_Regional_Conservation_Area_Iquitos_Amazon_Rainforest_Peru.jpg"
+},
+{
+"f": "puno",
+"t": "Vista de Puno y el Titicaca, Perú, 2015-08-01, DD 53-54 PAN",
+"by": "Diego Delso",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Vista_de_Puno_y_el_Titicaca,_Per%C3%BA,_2015-08-01,_DD_53-54_PAN.JPG"
+},
+{
+"f": "huaraz",
+"t": "Huascaran Huandoy Chopicalqui seen from Huaraz",
+"by": "Uwebart",
+"l": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Huascaran_Huandoy_Chopicalqui_seen_from_Huaraz.JPG"
+},
+{
+"f": "trujillo",
+"t": "Muelle de Huanchaco",
+"by": "David Almeida from Lima, Peru",
+"l": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Muelle_de_Huanchaco.jpg"
+},
+{
+"f": "urubamba",
+"t": "Urubambatown",
+"by": "Adam Broadhead",
+"l": "CC BY-SA 3.0",
+"lu": "http://creativecommons.org/licenses/by-sa/3.0/",
+"u": "https://commons.wikimedia.org/wiki/File:Urubambatown.jpg"
+},
+{
+"f": "h-country-club",
+"t": "Country Club Lima Hotel",
+"by": "Pussy Cat (Pussy Catalunya) from the skyscrapercity.com forum",
+"l": "Public domain",
+"lu": null,
+"u": "https://commons.wikimedia.org/wiki/File:Country_Club_Lima_Hotel.jpg"
+},
+{
+"f": "h-monasterio",
+"t": "Hotel Monasterio",
+"by": "John Seb Barber",
+"l": "CC BY 2.0",
+"lu": "https://creativecommons.org/licenses/by/2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_Monasterio.jpg"
+},
+{
+"f": "h-bolivar",
+"t": "2010-0109-Lima-HotelBolivar",
+"by": "Bobak Ha'Eri",
+"l": "CC BY 3.0",
+"lu": "https://creativecommons.org/licenses/by/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:2010-0109-Lima-HotelBolivar.jpg"
+},
+{
+"f": "h-sheraton",
+"t": "SheratonLima",
+"by": "Hpup0905",
+"l": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:SheratonLima.jpg"
+},
+{
+"f": "h-jw-marriott-cusco",
+"t": "JW Marriot Cusco Peru 83",
+"by": "Arabsalam",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:JW_Marriot_Cusco_Peru_83.jpg"
+},
+{
+"f": "h-jw-marriott",
+"t": "Lima Peru Modern Highrise Skyscraper",
+"by": "Amkatonni",
+"l": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Lima_Peru_Modern_Highrise_Skyscraper.jpg"
+},
+{
+"f": "h-delfines",
+"t": "Delfines Hotel & Convention Center",
+"by": "Privado (imagen donada al publicador)",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Delfines_Hotel_%26_Convention_Center.jpg"
+},
+{
+"f": "h-nazarenas",
+"t": "Puerta Nazarenas",
+"by": "Chalisimo5",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Puerta_Nazarenas.jpg"
+},
+{
+"f": "h-espana",
+"t": "Hotel España en Lima 05",
+"by": "Ovruni",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_Espa%C3%B1a_en_Lima_05.jpg"
+},
+{
+"f": "h-europa",
+"t": "Hotel Europa en Lima 07",
+"by": "Ovruni",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_Europa_en_Lima_07.jpg"
+},
+{
+"f": "h-maury",
+"t": "Hotel Maury 20",
+"by": "Ovruni",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_Maury_20.jpg"
+},
+{
+"f": "h-ucayali-river",
+"t": "Entrada de Ucayali River Hotel",
+"by": "DSan",
+"l": "CC BY 3.0",
+"lu": "https://creativecommons.org/licenses/by/3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Entrada_de_Ucayali_River_Hotel.jpg"
+},
+{
+"f": "h-turistas",
+"t": "Hotel de turistas de Huancayo",
+"by": "Stlight 20",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_de_turistas_de_Huancayo.jpg"
+},
+{
+"f": "h-revash",
+"t": "Hotel Revash Chachapoyas Peru IMG 20240812 111414 mod",
+"by": "JYB Devot",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hotel_Revash_Chachapoyas_Peru_IMG_20240812_111414_mod.jpg"
+},
+{
+"f": "h-sanctuary",
+"t": "Turistoj atendas buson por reveni de Maĉupikĉuo 03",
+"by": "RG72",
+"l": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Turistoj_atendas_buson_por_reveni_de_Ma%C4%89upik%C4%89uo_03.jpg"
+},
+{
+"f": "h-inkaterra-machu",
+"t": "Breakfast buffet at the Inkaterra Machu Picchu Pueblo Hotel",
+"by": "Kim",
+"l": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Breakfast_buffet_at_the_Inkaterra_Machu_Picchu_Pueblo_Hotel.jpg"
+}
+]
+}
