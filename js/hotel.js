@@ -7,6 +7,8 @@ else {
   const d = DEST.filter(d => inDest[d[0]].includes(h)).map(d => [km(...streets[d[0]].c, h.x, h.y), d]).sort((a, b) => a[0] - b[0])[0], q = encodeURIComponent(`${h.n} ${h.l} Perú`);
   const cr = h.ph && media.credits.find(c => c.f === h.ph);
   $('miga').innerHTML = `<a href="hoteles.html">Hoteles</a><span>/</span>${d ? `<a href="destinos/${d[1][0]}.html">${d[1][1]}</a>` : `<a href="hoteles.html?departamento=${encodeURIComponent(h.r)}">${esc(h.r)}</a>`}<span>/</span><span aria-current="page">${esc(h.n)}</span>`;
+  // volver a la búsqueda tal como estaba, con filtros y posición
+  if (document.referrer.startsWith(ROOT + 'hoteles.html')) { const a = $('miga').firstElementChild; a.href = document.referrer; a.textContent = 'Volver a los resultados'; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || history.length < 2) return; e.preventDefault(); history.back() } }
   $('nombre').textContent = h.n; $('nombre').className = h.n.length > 34 ? 'l' : h.n.length > 20 ? 'm' : '';
   $('donde').textContent = `${kinds[h.k]} en ${place(h)}`;
   const tel = h.t.replace(/^\+51(9\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3').replace(/^\+51(1)(\d{3})(\d{4})$/, '+51 $1 $2 $3').replace(/^\+51(\d\d)(\d{3})(\d{3})$/, '+51 $1 $2 $3');

@@ -1,4 +1,4 @@
-import { $, DEST, H, inDest, streets, store, esc, ico, fmt, km, dist, place, urlOf, bindDates, calm } from './base.js';
+import { $, DEST, H, inDest, streets, store, esc, ico, fmt, km, dist, place, urlOf, bindDates, norm, regions, kinds } from './base.js';
 let city = store.get('ciudad', 'cusco'), picked;
 if (!streets[city]) city = 'cusco';
 bindDates($('in'), $('out'), n => $('nights').textContent = `Para ${n} ${n === 1 ? 'noche' : 'noches'}`);
@@ -48,3 +48,24 @@ $('today').onclick = () => { const L = H.filter(h => h.w && h.t && h.src === 3);
 pickCity(city, false);
 new ResizeObserver(layoutCity).observe($('ell'));
 $('gal').querySelectorAll('[data-i]').forEach(a => a.href = urlOf(H[a.dataset.i]));
+
+/* buscador: destinos, departamentos y hoteles mientras escribes */
+{ const q = $('bq'), box = $('sug'); let on = -1;
+  const cierra = () => { box.hidden = true; on = -1; q.setAttribute('aria-expanded', false); q.removeAttribute('aria-activedescendant') };
+  const abre = () => { const t = norm(q.value.trim()), w = t.split(/\s+/); if (!t) return cierra();
+    const go = DEST.filter(d => norm(d[1]).includes(t)).map(d => [`destinos/${d[0]}.html`, 'map-pin', d[1], `${fmt(inDest[d[0]].length)} alojamientos`]);
+    for (const r of regions) if (norm(r).includes(t)) go.push([`hoteles.html?departamento=${encodeURIComponent(r)}`, 'map-pin', r, 'Todo el departamento']);
+    const nom = [], otros = []; for (const h of H) { if (nom.length > 4) break; if (!w.every(x => h.f.includes(x))) continue; const n = norm(h.n); (w.every(x => n.includes(x)) ? nom : otros.length < 5 ? otros : []).push(h) }
+    const ho = [...nom, ...otros].slice(0, Math.max(3, 6 - go.length)).map(h => [urlOf(h), 'bed-double', h.n, `${kinds[h.k]} en ${place(h)}`]);
+    const L = [...go.slice(0, 4), ...ho]; on = -1; q.removeAttribute('aria-activedescendant');
+    box.innerHTML = L.length ? L.map(([u, i, a, b], k) => `<li role="option" id="s${k}" aria-selected="false"><a tabindex="-1" href="${esc(u)}">${ico(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></a></li>`).join('') : '<li class="nada">Sin coincidencias. Prueba con una ciudad o parte del nombre.</li>';
+    box.hidden = false; q.setAttribute('aria-expanded', true) };
+  q.oninput = abre; q.onfocus = abre;
+  q.onkeydown = e => { const L = [...box.querySelectorAll('[role=option]')]; if (e.key === 'Escape') { if (!box.hidden) e.preventDefault(); return cierra() }
+    if (e.key === 'Enter' && on >= 0 && !box.hidden) { e.preventDefault(); return L[on].firstChild.click() }
+    if (box.hidden || !L.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault();
+    on = e.key === 'ArrowDown' ? (on + 1) % L.length : (on <= 0 ? L.length : on) - 1; L.forEach((l, k) => l.setAttribute('aria-selected', k === on)); q.setAttribute('aria-activedescendant', 's' + on) };
+  document.addEventListener('pointerdown', e => { if (!$('busca').contains(e.target)) cierra() });
+  $('busca').addEventListener('focusout', e => { if (e.relatedTarget && !$('busca').contains(e.relatedTarget)) cierra() });
+  if (document.activeElement === q) abre();
+}

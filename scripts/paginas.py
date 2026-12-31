@@ -1,5 +1,5 @@
 """Genera todas las páginas HTML a partir de data/ y de estas plantillas. Uso: python3 scripts/paginas.py"""
-import json,re,math,html,collections,os
+import json,re,math,html,collections,os,hashlib,glob
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D=json.load(open("data/hoteles.json"));C=json.load(open("data/calles.json"));F=json.load(open("data/fotos.json"));SPR=open("scripts/iconos.svg").read()
 e=html.escape;fmt=lambda n:f"{n:,}"
@@ -25,25 +25,27 @@ def nav(act,r):
     L=[("inicio","index.html","Inicio"),("hoteles","hoteles.html","Hoteles"),("destinos","destinos.html","Destinos"),("guardados","guardados.html","Guardados")]
     return f'<nav aria-label="Principal"><a class="brand" href="{r}index.html">{LOGO}Hospeda</a>'+"".join(f'<a href="{r}{u}"{" aria-current=page" if k==act else ""}>{t}{"<i class=nfav hidden></i>" if k=="guardados" else ""}</a>' for k,u,t in L)+"</nav>"
 def foot(r):
-    go="".join(f'<a href="{r}destinos/{i}.html" data-c="{i}"><span>{n}</span><small>{fmt(len(IN[i]))}</small></a>' for i,n,*_ in DEST)
+    go="".join(f'<li><a href="{r}destinos/{i}.html" data-c="{i}"><img src="{r}img/{i}.jpg" alt="" loading="lazy"><span>{n}</span><small>{fmt(len(IN[i]))}<span class="vh"> alojamientos</span></small>{ico("arrow-right")}</a></li>' for i,n,*_ in DEST)
     ex=lambda u,t,s:f'<li><a class="lk" href="{u}" target="_blank" rel="noopener noreferrer"><span>{t}</span>{ico("arrow-up-right")}</a><small>{s}</small></li>'
     li=lambda u,t:f'<li><a class="lk" href="{r}{u}"><span>{t}</span>{ico("arrow-right")}</a></li>'
     return f'''<footer id="pie"><div class="wrap">
  <div class="ftop"><h2>¿A dónde vas primero?</h2><a class="up" href="#top"><span class="ring">{ico("arrow-right")}{ico("arrow-right")}</span>Volver arriba</a></div>
- <div class="fgo" id="fgo">{go}</div>
+ <div class="fir"><ul class="fgo" id="fgo">{go}</ul><a class="fpv" id="fpv" href="{r}destinos/cusco.html" tabindex="-1" aria-hidden="true"><span><b>Cusco</b>Ver hoteles {ico("arrow-right")}</span></a></div>
  <div class="ft"><div><h3>Datos abiertos, sin intermediarios</h3><p>Hospeda no vende habitaciones ni muestra precios. Te lleva a la web o al teléfono de cada alojamiento, o a una búsqueda con tus fechas.</p><p>Verifica siempre los datos con el hotel antes de viajar.</p></div>
  <div><h3>Fuentes</h3><ul>{ex("https://overturemaps.org/","Overture Maps","Versión del 16 de diciembre de 2026")}{ex("https://www.openstreetmap.org/copyright","© Colaboradores de OpenStreetMap","Licencia ODbL")}{ex("https://commons.wikimedia.org/","Wikimedia Commons","Fotografías")}</ul></div>
  <div><h3>Secciones</h3><ul>{li("hoteles.html","Hoteles")}{li("destinos.html","Destinos")}{li("guardados.html","Guardados")}{li("datos.html","Datos y créditos")}</ul></div></div>
  <div class="word" id="word" aria-hidden="true"></div>
-</div><img class="fly" id="fly" alt="" hidden></footer>'''
+</div></footer>'''
+# versión en la dirección de estilos y scripts: al publicar, nadie se queda con archivos viejos en caché
+VER=hashlib.md5(b"".join(open(f,"rb").read() for f in ["style.css"]+sorted(glob.glob("js/*.js")))).hexdigest()[:8]
 def page(path,act,title,desc,main,mod="base",r="",body="",hero=False):
     top=main if hero else f'<header class="top wrap">{nav(act,r)}</header>\n<main id="main">{main}</main>'
     open(path,"w").write(f'''<!DOCTYPE html>
 <html lang="es" id="top"><head><meta charset="utf-8"><title>{e(title)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717">
 <meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath fill='%23cbe86b' d='M7 0h5v13H0V7a7 7 0 0 1 7-7Zm7 2h12v6a6 6 0 0 1-6 6h-6ZM0 15h12v7a6 6 0 0 1-6 6H0Zm14 1h12v14H20a6 6 0 0 1-6-6Z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="{r}style.css">
-<script src="{r}vendor/lenis.min.js" defer></script><script type="module" src="{r}js/{mod}.js"></script></head><body{body}>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="{r}style.css?v={VER}">
+<script src="{r}vendor/lenis.min.js" defer></script><script type="importmap">{json.dumps({"imports":{f"{r or './'}js/{m}.js":f"{r or './'}js/{m}.js?v={VER}" for m in ("base","mapa")}})}</script><script type="module" src="{r}js/{mod}.js?v={VER}"></script></head><body{body}>
 {SPR}
 <a class="skip" href="#main">Ir al contenido</a>
 {top}
@@ -62,7 +64,7 @@ KP=[("Hoteles","hotel",0),("Hostales","backpack",1),("Lodges","trees",2),("Resor
 N=len(D["rows"])
 opt=lambda i,n:f'<a class="feat" id="f-{i}" href="hoteles.html?con={i}"><i>{ico(dict(w="wifi",a="accessibility")[i])}</i><span><b>{n}</b><small id="c-{i}">Cargando…</small></span></a>'
 page("index.html","inicio","Hospeda, hoteles en Perú","Más de 16 mil hoteles, hostales y lodges del Perú con mapa, teléfono y web oficial.",f'''<header class="hero wrap">{nav("inicio","")}
- <div class="title"><h1>Hoteles en <b id="big">Perú</b></h1></div><div class="petals" id="petals"></div>
+ <div class="title"><h1>Hoteles en <b id="big">Perú</b></h1><form class="busca" id="busca" action="hoteles.html" role="search"><label class="f">{ico("search")}<span class="vh">Buscar destino u hotel</span><input id="bq" name="q" type="search" placeholder="Destino, distrito u hotel" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"></label><button>Buscar</button><ul class="sug" id="sug" role="listbox" aria-label="Sugerencias" hidden></ul></form></div><div class="petals" id="petals"></div>
  <div class="dash"><div class="ell" id="ell"><div class="city" id="city"><svg class="st" id="streets" viewBox="0 0 1000 1190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="pins"></div><div class="chip" id="dist"></div><a class="sel" id="selh"></a></div>
    <form class="avail" id="avail"><label for="dest">Destino</label><select id="dest"></select><div class="when"><label><i></i><span>Entrada<input type="date" id="in"></span></label><label><i></i><span>Salida<input type="date" id="out"></span></label></div><div class="nums"><span>Alojamientos<b id="n1">…</b></span><span>Con web<b id="n2">…</b></span></div></form></div>
   <div><p class="lead" data-wait>Hoteles, hostales y lodges reales de todo el país, con su ubicación, teléfono y web oficial para que reserves directo.</p><div class="amen"><h3>Servicios <a class="round" id="allserv" href="hoteles.html" aria-label="Ver todos los filtros">{ico("ellipsis")}</a></h3>{opt("w","Wifi")}{opt("a","Acceso en silla de ruedas")}</div></div>
@@ -76,8 +78,8 @@ deps=collections.Counter(D["regions"][r[5]] for r in D["rows"])
 zones='<option value="">Todo el Perú</option><optgroup label="Destinos">'+"".join(f'<option value="d:{i}">{n}</option>' for i,n,*_ in DEST)+'</optgroup><optgroup label="Departamentos">'+"".join(f'<option value="r:{e(r)}">{e(r)}</option>' for r in D["regions"])+"</optgroup>"
 page("hoteles.html","hoteles","Buscar hoteles en Perú | Hospeda","Busca por nombre, zona, tipo, estrellas y servicios entre más de 16 mil alojamientos del Perú.",f'''<section class="paper wrap" id="explorar"><div class="xhead"><h1 class="h">Encuentra dónde quedarte</h1><p>Los servicios y las estrellas aparecen solo cuando están registrados en las fuentes abiertas.</p></div>
  <div class="tools"><label class="f q">{ico("search")}<span class="vh">Buscar</span><input id="q" type="search" placeholder="Nombre, calle o distrito" autocomplete="off"></label><label class="f"><span class="vh">Zona</span><select id="zone">{zones}</select></label><label class="f"><span class="vh">Tipo</span><select id="kind"></select></label><label class="f"><span class="vh">Estrellas</span><select id="stars"><option value="0">Estrellas: todas</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5 estrellas</option></select></label></div>
- <div class="tags" id="tags" role="group" aria-label="Servicios y datos"></div><div class="status"><span id="count" role="status" data-wait>Cargando alojamientos…</span><button class="clear" id="clear" hidden>Quitar filtros</button></div>
- <div class="cols"><div><ul class="list" id="list"></ul><button class="more" id="more" hidden></button></div><div class="mapbox" id="mapa"></div></div></section>''',"hoteles")
+ <div class="tags" id="tags" role="group" aria-label="Servicios y datos"></div><div class="status"><span id="count" role="status" data-wait>Cargando alojamientos…</span><button class="clear" id="clear" hidden>Quitar filtros</button><label class="ord">Ordenar por <select id="ord"><option value="">Más datos confirmados</option><option value="estrellas">Más estrellas</option><option value="nombre">Nombre, de la A a la Z</option></select></label></div>
+ <div class="cols"><div><ul class="list" id="list"></ul><button class="more" id="more" hidden></button></div><div class="mapbox" id="mapa"></div></div><button class="vista" id="vista" aria-pressed="false">{ico("map-pin")}<span>Ver mapa</span></button></section>''',"hoteles")
 page("destinos.html","destinos","Destinos en Perú | Hospeda","Doce destinos y 25 departamentos del Perú con sus hoteles, hostales y lodges.",f'''<div class="wrap ph"><h1 class="h">Destinos</h1><p>Doce lugares con mapa de calles propio, y todos los departamentos del país.</p></div>
 <div class="wrap grid12">{"".join(card(i,n,a) for i,n,_,a in DEST)}</div>
 <section class="s wrap"><div class="sh"><h2>Por departamento</h2></div><ul class="deps">{"".join(f'<li><a href="hoteles.html?departamento={e(r)}"><span>{e(r)}</span><small>{fmt(n)}</small>{ico("arrow-right")}</a></li>' for r,n in sorted(deps.items(),key=lambda x:-x[1]))}</ul></section>''')

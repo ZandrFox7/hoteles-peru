@@ -18,21 +18,18 @@ export const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(
 export const lenis = !calm && window.Lenis ? new Lenis({ autoRaf: true, lerp: .09 }) : null;
 document.querySelector('.up').onclick = e => { e.preventDefault(); lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0 }) };
 $('word').innerHTML = [...'Hospeda'].map(c => `<span>${c}</span>`).join('');
+// destinos del pie: la foto cambia en un panel fijo, sin mover ni tapar los enlaces
+{ const go = $('fgo'), pv = $('fpv'), cap = pv.querySelector('b'), im = {}; let now, tm;
+  const ver = a => { const c = a.dataset.c; if (c === now) return; now = c; pv.href = a.href; cap.textContent = a.querySelector('span').textContent;
+    go.querySelectorAll('a').forEach(x => x.classList.toggle('ve', x === a));
+    const i = im[c] ??= pv.insertBefore(Object.assign(new Image(), { src: `${ROOT}img/${c}.jpg`, alt: '' }), pv.lastElementChild);
+    i.decode().catch(() => {}).then(() => { if (now === c) for (const k in im) im[k].classList.toggle('on', k === c) }) };
+  go.addEventListener('pointerover', e => { const a = e.target.closest('a'); clearTimeout(tm); if (a && e.pointerType === 'mouse') tm = setTimeout(ver, 60, a) });
+  go.addEventListener('focusin', e => ver(e.target.closest('a')));
+  new IntersectionObserver((r, o) => { if (r.some(x => x.isIntersecting)) { o.disconnect(); if (!now && pv.offsetWidth) ver(go.querySelector(`a:not([href$="/${document.body.dataset.id}.html"])`)) } }, { rootMargin: '400px' }).observe($('pie'));
+}
 if (matchMedia('(hover:hover)').matches && !calm) {
-  const pie = $('pie'), fly = $('fly'), L = [...$('word').children], p = { x: 0, y: 0, tx: 0, ty: 0, on: false, id: 0 };
-  fly.hidden = false;
-  const tick = () => { const dx = p.tx - p.x, dy = p.ty - p.y; p.x += dx * .13; p.y += dy * .13; fly.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.max(-9, Math.min(9, dx * .05))}deg)`; p.id = p.on || Math.abs(dx) + Math.abs(dy) > .5 ? requestAnimationFrame(tick) : 0 };
-  const hide = () => { p.on = false; fly.classList.remove('on') };
-  $('fgo').onpointermove = e => {
-    const b = e.target.closest('[data-c]'); if (!b) return hide();
-    const r = pie.getBoundingClientRect(), q = b.getBoundingClientRect(), w = fly.offsetWidth, h = fly.offsetHeight, right = q.right + 30 + w < r.right - 12;
-    // al costado del nombre, sin taparlo, y acompañando al cursor
-    p.tx = (right ? q.right + 18 : q.left - w - 30) - r.left + (e.clientX - q.left) / q.width * 16; p.ty = Math.max(10, e.clientY - r.top - h * .5);
-    if (!p.on) { p.x = p.tx; p.y = p.ty + 40; p.on = true; fly.classList.add('on') }
-    const src = `${ROOT}img/${b.dataset.c}.jpg`; if (fly.getAttribute('src') !== src) fly.src = src;
-    if (!p.id) p.id = requestAnimationFrame(tick);
-  };
-  $('fgo').onpointerleave = hide; addEventListener('scroll', hide, { passive: true });
+  const L = [...$('word').children];
   $('word').onpointermove = e => { for (const l of L) { const r = l.getBoundingClientRect(); l.style.setProperty('--p', Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / (r.width * 1.5)).toFixed(2)) } };
   $('word').onpointerleave = () => L.forEach(l => l.style.setProperty('--p', 0));
 }
