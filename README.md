@@ -1,10 +1,19 @@
 # Hospeda, hoteles en Perú
 
-Buscador de 16 320 alojamientos del Perú con datos abiertos reales. Sitio estático, sin servidor ni claves de API.
+Web estática con 16,287 alojamientos del Perú y datos abiertos reales. Sin servidor ni claves de API.
 
-- `index.html`, `style.css`, `app.js`: la web
-- `data/`: hoteles, calles, departamentos y créditos de fotos
-- `scripts/`: cómo se obtuvieron los datos (guardan archivos intermedios en `/tmp`)
+En línea: https://zandrfox7.github.io/hoteles-peru/
+
+## Páginas
+
+- `index.html`: inicio
+- `hoteles.html`: buscador con filtros y mapa. Los filtros quedan en la dirección y se pueden compartir
+- `destinos.html` y `destinos/*.html`: 12 destinos y 25 departamentos
+- `hotel.html?id=…`: ficha de cada alojamiento
+- `guardados.html`: favoritos, guardados en el navegador
+- `datos.html`: fuentes y créditos
+
+El HTML se genera con `python3 scripts/paginas.py`: edita ahí los textos y la estructura. El estilo está en `style.css` y la lógica en `js/`.
 
 Para verla en local: `python3 -m http.server` y abre `http://localhost:8000`.
 
@@ -12,6 +21,7 @@ Para verla en local: `python3 -m http.server` y abre `http://localhost:8000`.
 
 - Overture Maps, versión 2026-12-16.0 (lugares: CDLA-Permissive-2.0 y Apache-2.0; calles y límites: ODbL)
 - © Colaboradores de OpenStreetMap, ODbL. `data/hoteles.json` y `data/calles.json` son bases derivadas y se ofrecen bajo ODbL
-- Fotografías de Wikimedia Commons, recortadas y reducidas. Autor y licencia de cada una al pie de la web
+- Fotografías de Wikimedia Commons, recortadas y reducidas. Autor y licencia en `datos.html`
+- [Lenis](https://github.com/darkroomengineering/lenis), MIT, para el desplazamiento suave
 
 No incluye precios ni disponibilidad.

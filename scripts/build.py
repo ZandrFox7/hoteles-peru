@@ -3,7 +3,7 @@ import json,glob,re,unicodedata,math,collections,os
 import pyarrow.parquet as pq
 from shapely import wkb,STRtree,Point
 from shapely.geometry import box
-OUT="site/data";os.makedirs(OUT,exist_ok=True)
+OUT="data";os.makedirs(OUT,exist_ok=True)
 norm=lambda s:re.sub(r"[^a-z0-9 ]","",unicodedata.normalize("NFD",(s or "").lower()).encode("ascii","ignore").decode()).strip()
 STOP={"hotel","hostal","hostel","hospedaje","lodge","inn","casa","la","el","los","las","de","del","y","and","the","boutique","by","peru","suites","suite","resort","spa"}
 key=lambda s:" ".join(w for w in norm(s).split() if w not in STOP)
@@ -23,7 +23,7 @@ def region(x,y):
 # overture
 KIND={"hotel":"Hotel","hostel":"Hostal","lodge":"Lodge","bed_and_breakfast":"B&B","resort":"Resort","beach_resort":"Resort","inn":"Hostal","cabin":"Cabaña","cottage":"Cabaña","service_apartment":"Departamento","holiday_rental_home":"Departamento","guest_house":"Hostal","campground":"Camping"}
 d=pq.read_table("/tmp/peru_places.parquet",columns=["id","confidence","websites","phones","addresses","names","operating_status","taxonomy","bbox"]).to_pylist()
-BADN=re.compile(r"sauna|night ?club|ba[nñ]os? turco|agencia|tours?\b|restaurant|inmobiliaria|alquiler|venta|eventos|colegio|cl[ií]nica|\bmotel\b|telo\b",re.I)
+BADN=re.compile(r"sauna|night ?club|ba[nñ]os? turco|agencia|tours?\b|restaurant|inmobiliaria|alquiler|venta|eventos|colegio|cl[ií]nica|\bmotel\b|telo\b|charging|electrolinera|cochera|\bparking\b",re.I)
 AG=re.compile(r"booking\.com|airbnb|tripadvisor|expedia|hotels\.com|agoda|paginasamarillas|facebook|instagram|wa\.me|whatsapp|google\.|trivago|despegar|linktr|hostelworld|ucoz|bit\.ly|goo\.gl|blogspot|kayak|minube|foursquare|youtube|tiktok|twitter",re.I)
 def web(u):
     for w in u or []:
