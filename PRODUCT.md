@@ -10,17 +10,17 @@ web
 
 ## Users
 
-Viajeros reales que buscan alojamiento en el Perú. **[por confirmar]** Leen en español y quieren encontrar un hotel, hostal o lodge por zona y contactarlo directamente.
+Viajeros reales que buscan alojamiento en cualquier país (decisión de zandro, 2027-01-01; antes, solo el Perú). **[por confirmar]** Leen en español y quieren encontrar un hotel, hostal o lodge por zona y contactarlo directamente.
 
 ## Product Purpose
 
-Reunir alojamientos reales del Perú en una web con buscador, filtros, mapa y ficha de cada lugar. Lleva a la web o al teléfono del alojamiento, o a una búsqueda en Booking con las fechas elegidas.
+Reunir alojamientos reales de todo el mundo en una web con buscador, filtros, mapa y ficha de cada lugar. Lleva a la web o al teléfono del alojamiento, o a una búsqueda en Booking con las fechas elegidas.
 
 Es un servicio para público real, no una pieza de portafolio. **[por confirmar]** Cómo se mide el éxito.
 
 ## Positioning
 
-Directorio de alojamientos de los 25 departamentos hecho con datos abiertos, que no vende habitaciones y dice de dónde sale cada dato. **[por confirmar]** Que esta sea la diferencia principal que se quiere comunicar.
+Directorio mundial de alojamientos hecho con datos abiertos, que no vende habitaciones y dice de dónde sale cada dato. **[por confirmar]** Que esta sea la diferencia principal que se quiere comunicar.
 
 ## Operating Context
 
@@ -30,9 +30,10 @@ Directorio de alojamientos de los 25 departamentos hecho con datos abiertos, que
 
 ## Capabilities and Constraints
 
-- Páginas: inicio, hoteles, destinos (12 fichas de destino), ficha de hotel, guardados, datos y créditos, 404.
+- Páginas: inicio, hoteles, destinos (28 fichas de destino), una página por país, ficha de hotel, guardados, datos y créditos, 404.
 - Pedido explícito: una web de varias páginas, no una landing de una sola página.
 - Pedido explícito: footer con efectos hover modernos y desplazamiento suave con la rueda.
+- Los datos se cargan por zonas: ninguna página descarga el mundo entero. En todo el mundo y en los países grandes se muestra una selección y se pide elegir región o ciudad.
 - Sin servidor, cuentas ni claves de API. No hay precios, disponibilidad ni opiniones: las fuentes no los incluyen.
 - El HTML se genera con `python3 scripts/paginas.py`; no se editan los `.html` a mano.
 - Que un servicio no aparezca significa que nadie lo registró, no que el hotel no lo tenga.
@@ -46,8 +47,8 @@ Directorio de alojamientos de los 25 departamentos hecho con datos abiertos, que
 
 ## Evidence on Hand
 
-- `data/hoteles.json`: 16,287 alojamientos. Con teléfono 11,358; con dirección 12,770; con web 3,828; con wifi confirmado 1,279; con estrellas 242.
-- `img/`: 12 fotos de destinos y 16 de hoteles, de Wikimedia Commons. Créditos en `data/fotos.json` y `datos.html`.
+- `data/`: más de 2,2 millones de alojamientos; las cifras al día están en `data/mundo.json` (`tot`) y en `datos.html`.
+- `img/`: 28 fotos de destinos y 16 de hoteles, de Wikimedia Commons. Créditos en `data/fotos.json` y `datos.html`. Unos 14 mil hoteles más muestran su foto desde Wikimedia Commons.
 - No existen testimonios, opiniones, precios, cifras de uso ni acuerdos con hoteles. No inventarlos.
 
 ## Product Principles

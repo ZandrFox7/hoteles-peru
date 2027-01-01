@@ -1,13 +1,18 @@
-"""Departamentos y calles (Overture) para los mapas."""
-import os,pyarrow.dataset as ds,pyarrow.compute as pc,pyarrow.fs as fs,pyarrow.parquet as pq,time
-s3=fs.S3FileSystem(anonymous=True,region="us-west-2",proxy_options=os.environ.get("HTTPS_PROXY"))
-R="overturemaps-us-west-2/release/2026-12-16.0/"; F=pc.field
-d=ds.dataset(R+"theme=divisions/type=division_area/",filesystem=s3,format="parquet")
-t=d.to_table(columns=["names","subtype","class","region","geometry"],filter=(F("country")=="PE")&(F("subtype").isin(["region","country"])))
-pq.write_table(t,"/tmp/pe_div.parquet"); print(t.num_rows,t["region"].to_pylist())
-d=ds.dataset(R+"theme=transportation/type=segment/",filesystem=s3,format="parquet")
-C=dict(cusco=(-71.9785,-13.5165),miraflores=(-77.0300,-12.1215),arequipa=(-71.5365,-16.3990),machupicchu=(-72.5245,-13.1548),paracas=(-76.2505,-13.8365),mancora=(-81.0460,-4.1070),iquitos=(-73.2450,-3.7490),puno=(-70.0275,-15.8405),huaraz=(-77.5290,-9.5290),trujillo=(-79.0290,-8.1115),urubamba=(-72.1160,-13.3060),lima=(-77.0340,-12.0480))
-for n,(x,y) in C.items():
-    t0=time.time();a,b=.0115,.0135
-    f=(F("bbox","xmin")<x+a)&(F("bbox","xmax")>x-a)&(F("bbox","ymin")<y+b)&(F("bbox","ymax")>y-b)&(F("subtype")=="road")
-    t=d.to_table(columns=["class","names","geometry"],filter=f); pq.write_table(t,f"/tmp/road_{n}.parquet"); print(n,t.num_rows,round(time.time()-t0),flush=True)
+"""Países y regiones del mundo (Overture), simplificados. Uso: python3 geo.py [carpeta]"""
+import os, sys, pyarrow.parquet as pq, pyarrow.compute as pc, pyarrow.fs as fs, pyarrow as pa
+from shapely import from_wkb, to_wkb, simplify, area
+REL = "2026-12-16.0"; OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/w/div"
+os.makedirs(OUT, exist_ok=True); s3 = fs.S3FileSystem(anonymous=True, region="us-west-2", proxy_options=os.environ.get("HTTPS_PROXY"))
+R = []
+for f in s3.get_file_info(fs.FileSelector(f"overturemaps-us-west-2/release/{REL}/theme=divisions/type=division_area/")):
+    p = pq.ParquetFile(s3.open_input_file(f.path)); print(f.path, p.num_row_groups, flush=True)
+    for g in range(p.num_row_groups):
+        t = p.read_row_group(g, columns=["id", "division_id", "subtype", "class", "country", "region"])
+        m = pc.is_in(t["subtype"], pa.array(["country", "region", "dependency"]))
+        if not pc.any(m).as_py(): continue
+        t = p.read_row_group(g, columns=["id", "division_id", "subtype", "class", "is_land", "country", "region", "names", "geometry"]).filter(m)
+        for r in t.to_pylist():
+            if r["class"] == "maritime": continue
+            s = simplify(from_wkb(r["geometry"]), .003)
+            R.append(dict(div=r["division_id"], subtype=r["subtype"], cls=r["class"], country=r["country"], region=r["region"], name=r["names"]["primary"], es=dict(r["names"]["common"] or []).get("es"), en=dict(r["names"]["common"] or []).get("en"), g=to_wkb(s)))
+pq.write_table(pa.Table.from_pylist(R), OUT + "/regiones.parquet"); print(len(R))

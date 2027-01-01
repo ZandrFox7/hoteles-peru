@@ -1,6 +1,6 @@
-import { $, DEST, H, inDest, streets, KP, KI, WX, WY, fmt, ico, row, listFav, km, dist } from './base.js';
+import { $, DEST, H, cerca, ordena, KP, KI, WX, WY, fmt, ico, row, listFav, km, dist, falla } from './base.js';
 import { crearMapa } from './mapa.js';
-const id = document.body.dataset.id, L = inDest[id], [x, y] = streets[id].c;
+const id = document.body.dataset.id, [,, rad,,, x, y] = DEST.find(d => d[0] === id), L = ordena(await cerca(x, y, rad).catch(e => { falla(e); throw e }));
 const map = crearMapa($('mapa')); map.pon(L, { zona: 'd:' + id, lista: L.slice(0, 10), centro: { x: WX(x), y: WY(y), k: 330 } });
 $('list').innerHTML = L.slice(0, 10).map((h, i) => row(h, i, `a ${dist(km(x, y, h.x, h.y))} del centro`)).join(''); listFav($('list'));
 $('list').addEventListener('pointerover', e => { const li = e.target.closest('[data-i]'); if (li && e.pointerType === 'mouse') map.marca(H[li.dataset.i]) });

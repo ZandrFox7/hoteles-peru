@@ -1,8 +1,8 @@
-import { $, H, favs, fmt, row, listFav, lenis } from './base.js';
+import { $, H, favs, misGuardados, fmt, row, listFav, lenis } from './base.js';
 import { crearMapa } from './mapa.js';
-let map;
+let map, todos = await misGuardados();
 function paint() {
-  const L = H.filter(h => favs.has(h.id)); $('vacio').hidden = !!L.length; $('hay').hidden = !L.length;
+  const L = todos.filter(h => favs.has(h.id)); $('vacio').hidden = !!L.length; $('hay').hidden = !L.length;
   if (!L.length) { $('vacio').querySelector('[data-wait]').textContent = 'Toca el corazón de cualquier hotel y lo encontrarás aquí, en este navegador.'; return }
   $('count').innerHTML = `<b>${fmt(L.length)}</b> ${L.length === 1 ? 'hotel guardado' : 'hoteles guardados'}`; $('list').innerHTML = L.map((h, i) => row(h, i)).join('');
   map ??= crearMapa($('mapa')); map.pon(L, { lista: L }); lenis?.resize();
